@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>喜糖计算器</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workspace" aria-label="喜糖计算器">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Happy Occasion Candy Planner</p>
+            <h1>喜糖计算器</h1>
+          </div>
+          <div class="summary-pill" aria-live="polite">
+            <span id="summaryRegion">华东</span> ·
+            <span id="summaryOccasion">结婚</span> ·
+            <span id="summaryGuests">120</span> 人 ·
+            <span id="summaryTables">12</span> 桌
+          </div>
+        </header>
+
+        <section class="tool-grid">
+          <form class="controls" id="calculatorForm">
+            <fieldset>
+              <legend>地域与场景</legend>
+              <label class="select-field">
+                <span>地域</span>
+                <select id="regionSelect" name="region">
+                  <option value="east" selected>华东</option>
+                  <option value="south">华南</option>
+                  <option value="north">华北</option>
+                  <option value="central">华中</option>
+                  <option value="southwest">西南</option>
+                  <option value="northwest">西北</option>
+                  <option value="northeast">东北</option>
+                  <option value="hkmo_tw">港澳台</option>
+                </select>
+              </label>
+
+              <div class="occasion-picker" id="occasionPicker" role="radiogroup" aria-label="使用场景">
+                <label>
+                  <input type="radio" name="occasion" value="wedding" checked />
+                  <span>结婚</span>
+                </label>
+                <label>
+                  <input type="radio" name="occasion" value="birth" />
+                  <span>诞生</span>
+                </label>
+                <label>
+                  <input type="radio" name="occasion" value="exam" />
+                  <span>金榜题名</span>
+                </label>
+                <label>
+                  <input type="radio" name="occasion" value="housewarming" />
+                  <span>乔迁</span>
+                </label>
+                <label>
+                  <input type="radio" name="occasion" value="birthday" />
+                  <span>寿辰</span>
+                </label>
+                <label>
+                  <input type="radio" name="occasion" value="daily" />
+                  <span>日常喜事</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>喜事规模</legend>
+
+              <label class="field">
+                <span>参加人数</span>
+                <output id="guestOutput" for="guestCount">120 人</output>
+                <input id="guestCount" type="range" min="20" max="800" step="10" value="120" />
+              </label>
+
+              <label class="field">
+                <span>桌数</span>
+                <output id="tableOutput" for="tableCount">12 桌</output>
+                <input id="tableCount" type="range" min="2" max="80" step="1" value="12" />
+              </label>
+
+              <div class="split-fields">
+                <label class="field compact">
+                  <span>每人份数</span>
+                  <input id="boxPerGuest" type="number" min="1" max="4" step="1" value="1" />
+                </label>
+                <label class="field compact">
+                  <span>每桌散糖</span>
+                  <input id="tableCandy" type="number" min="8" max="60" step="2" value="24" />
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>搭配风格</legend>
+              <div class="style-picker" id="stylePicker" role="radiogroup" aria-label="搭配风格">
+                <label>
+                  <input type="radio" name="weddingStyle" value="modern-cn" checked />
+                  <span>新中式</span>
+                </label>
+                <label>
+                  <input type="radio" name="weddingStyle" value="french" />
+                  <span>法式浪漫</span>
+                </label>
+                <label>
+                  <input type="radio" name="weddingStyle" value="minimal" />
+                  <span>极简高级</span>
+                </label>
+                <label>
+                  <input type="radio" name="weddingStyle" value="garden" />
+                  <span>森系户外</span>
+                </label>
+                <label>
+                  <input type="radio" name="weddingStyle" value="luxury" />
+                  <span>轻奢金调</span>
+                </label>
+                <label>
+                  <input type="radio" name="weddingStyle" value="party" />
+                  <span>甜酷派对</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>预算策略</legend>
+              <div class="budget-group" id="budgetGroup" role="radiogroup" aria-label="预算策略">
+                <label>
+                  <input type="radio" name="budgetStrategy" value="economy" />
+                  <span>经济</span>
+                </label>
+                <label>
+                  <input type="radio" name="budgetStrategy" value="balanced" checked />
+                  <span>均衡</span>
+                </label>
+                <label>
+                  <input type="radio" name="budgetStrategy" value="premium" />
+                  <span>体面</span>
+                </label>
+              </div>
+            </fieldset>
+          </form>
+
+          <section class="results" aria-live="polite">
+            <div class="hero-metric">
+              <div class="hero-copy">
+                <span class="metric-label">建议总喜糖</span>
+                <strong id="totalPieces" aria-label="1,666 颗">
+                  <span id="totalPiecesValue">1,666</span>
+                  <span class="total-unit">颗</span>
+                </strong>
+              </div>
+              <div class="candy-bowl" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+            </div>
+
+            <div class="metric-grid">
+              <article>
+                <span id="giftMetricLabel">伴手喜糖盒</span>
+                <strong id="giftBoxes">135 盒</strong>
+              </article>
+              <article>
+                <span id="tableMetricLabel">桌面散糖</span>
+                <strong id="tablePieces">288 颗</strong>
+              </article>
+              <article>
+                <span id="welcomeMetricLabel">签到迎宾</span>
+                <strong id="welcomePieces">72 颗</strong>
+              </article>
+              <article>
+                <span id="reserveMetricLabel">预算余量</span>
+                <strong id="reservePieces">178 颗</strong>
+              </article>
+            </div>
+
+            <section class="visual-panel mix-panel">
+              <div class="panel-heading">
+                <h2 id="styleTitle">新中式搭配</h2>
+                <span id="styleTag">红金 · 团圆 · 仪式感</span>
+              </div>
+              <div class="palette" id="palette"></div>
+              <div class="mix-list" id="mixList"></div>
+            </section>
+
+            <section class="visual-panel box-visual-panel box-panel">
+              <div class="panel-heading">
+                <h2 id="boxVisualTitle">盒型与场景呈现</h2>
+                <span id="boxVisualTag">新中式 · 均衡预算</span>
+              </div>
+              <div class="box-visual-grid">
+                <figure class="box-figure">
+                  <img id="boxImage" src="./喜糖盒子样式/盒子-新中式均衡.png" alt="新中式均衡喜糖盒" loading="lazy" />
+                  <figcaption>
+                    <strong id="boxImageLabel">盒子款式</strong>
+                    <span id="boxImageNote">新中式礼盒，适合结婚、寿辰和正式家宴。</span>
+                  </figcaption>
+                </figure>
+                <figure class="box-figure scene">
+                  <img
+                    id="boxSceneImage"
+                    src="./盒子场景样式/新中式盒子场景-均衡.png"
+                    alt="新中式均衡喜糖盒场景"
+                    loading="lazy"
+                  />
+                  <figcaption>
+                    <strong id="boxSceneLabel">场景效果</strong>
+                    <span id="boxSceneNote">可用于宴席桌面、迎宾台和家里陈列。</span>
+                  </figcaption>
+                </figure>
+              </div>
+            </section>
+
+            <section class="visual-panel purchase-panel">
+              <div class="panel-heading">
+                <h2>采购拆分</h2>
+                <span id="boxSpec">每盒 8 颗</span>
+              </div>
+              <div class="stack-bar" id="stackBar" aria-label="喜糖用途比例"></div>
+              <dl class="order-list">
+                <div>
+                  <dt>建议下单</dt>
+                  <dd id="orderSuggestion">喜糖 1,700 颗 · 喜糖盒 140 个</dd>
+                </div>
+                <div>
+                  <dt>包装建议</dt>
+                  <dd id="packageSuggestion">正红硬盒、烫金双喜、米白内衬</dd>
+                </div>
+                <div>
+                  <dt>桌面呈现</dt>
+                  <dd id="tableSuggestion">每桌 2 个浅口碟，错落摆放 24 颗</dd>
+                </div>
+                <div>
+                  <dt>礼俗建议</dt>
+                  <dd id="customSuggestion">华东地区更重视伴手礼精致度，结婚场景建议礼盒略充足。</dd>
+                </div>
+              </dl>
+            </section>
+
+            <section class="visual-panel budget-panel">
+              <div class="panel-heading">
+                <h2>预算求和</h2>
+                <span id="budgetUnitLabel">喜糖 0.5 元/颗 · 喜糖盒 0.8 元/个</span>
+              </div>
+              <div class="budget-total">
+                <span>本次建议下单总金额</span>
+                <strong id="totalBudget">¥0.00</strong>
+              </div>
+              <dl class="budget-breakdown">
+                <div>
+                  <dt>喜糖金额</dt>
+                  <dd id="candyCost">¥0.00</dd>
+                </div>
+                <div>
+                  <dt>包装金额</dt>
+                  <dd id="boxCost">¥0.00</dd>
+                </div>
+                <div>
+                  <dt>计算口径</dt>
+                  <dd id="budgetFormula">按建议下单数量求和</dd>
+                </div>
+              </dl>
+            </section>
+          </section>
+        </section>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
